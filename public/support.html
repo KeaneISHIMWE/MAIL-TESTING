@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dime Mail Testing — Support</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+
+    <main class="shell shell-wide">
+      <header class="brand brand-row">
+        <div>
+          <p class="brand-mark">Dime</p>
+          <p class="brand-sub">Support</p>
+        </div>
+        <div class="user-bar">
+          <p id="user-label" class="user-label"></p>
+          <button type="button" class="link" id="logout-btn">Log out</button>
+        </div>
+      </header>
+
+      <section class="panel">
+        <h1>Request support</h1>
+        <p class="lede">Tell us what you need help with. Your request is emailed via the Dime Mail API.</p>
+
+        <form id="support-form" class="form" novalidate>
+          <label>
+            <span>Subject</span>
+            <input type="text" name="subject" required maxlength="150" placeholder="e.g. Cannot reset password" />
+          </label>
+          <label>
+            <span>Category</span>
+            <select name="category" required>
+              <option value="general">General question</option>
+              <option value="account">Account / login</option>
+              <option value="billing">Billing</option>
+              <option value="bug">Bug report</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea
+              name="message"
+              required
+              rows="5"
+              maxlength="2000"
+              placeholder="Describe your issue…"
+            ></textarea>
+          </label>
+          <label class="file-label">
+            <span>Photo (optional)</span>
+            <input
+              id="photo-input"
+              type="file"
+              name="photo"
+              accept="image/*"
+            />
+            <span class="file-hint">PNG, JPG, or WebP · max 5MB</span>
+          </label>
+          <div id="photo-preview-wrap" class="photo-preview-wrap hidden">
+            <img id="photo-preview" class="photo-preview" alt="Selected photo preview" />
+            <button type="button" class="link" id="clear-photo">Remove photo</button>
+          </div>
+          <button type="submit" class="btn primary">Submit request</button>
+        </form>
+
+        <p id="support-msg" class="msg" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel tickets-panel">
+        <div class="tickets-head">
+          <h2>Your requests</h2>
+          <button type="button" class="link" id="refresh-tickets">Refresh</button>
+        </div>
+        <div id="tickets-list" class="tickets-list">
+          <p class="empty">No support requests yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="/support.js"></script>
+  </body>
+</html>

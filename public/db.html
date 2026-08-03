@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dime Mail Testing — Database</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/db.css" />
+  </head>
+  <body class="db-page">
+    <div class="bg" aria-hidden="true"></div>
+
+    <main class="db-shell">
+      <header class="db-header">
+        <div>
+          <p class="brand-mark">Dime</p>
+          <p class="brand-sub">Database</p>
+        </div>
+        <div class="db-actions">
+          <span id="storage-badge" class="badge">in-memory</span>
+          <button type="button" class="btn primary" id="refresh-btn">Refresh</button>
+          <a class="btn ghost" href="/">Back to app</a>
+        </div>
+      </header>
+
+      <p class="lede db-lede">
+        Live view of the in-memory store. Register users in the app, then refresh here to see rows.
+      </p>
+
+      <section class="stats" id="stats">
+        <div class="stat"><span class="stat-n" id="count-users">0</span><span>users</span></div>
+        <div class="stat"><span class="stat-n" id="count-otps">0</span><span>active OTPs</span></div>
+        <div class="stat"><span class="stat-n" id="count-tokens">0</span><span>reset tokens</span></div>
+      </section>
+
+      <section class="db-panel">
+        <div class="db-panel-head">
+          <h2>users</h2>
+          <p>Registered accounts</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>username</th>
+                <th>email</th>
+                <th>password</th>
+                <th>created_at</th>
+              </tr>
+            </thead>
+            <tbody id="users-body">
+              <tr>
+                <td colspan="5" class="empty">Loading…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="db-panel">
+        <div class="db-panel-head">
+          <h2>otps</h2>
+          <p>Pending password-reset codes</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>email</th>
+                <th>otp</th>
+                <th>attempts</th>
+                <th>expires_at</th>
+                <th>status</th>
+              </tr>
+            </thead>
+            <tbody id="otps-body">
+              <tr>
+                <td colspan="5" class="empty">Loading…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="db-panel">
+        <div class="db-panel-head">
+          <h2>reset_tokens</h2>
+          <p>Short-lived tokens after OTP verify</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>token</th>
+                <th>email</th>
+                <th>expires_at</th>
+                <th>status</th>
+              </tr>
+            </thead>
+            <tbody id="tokens-body">
+              <tr>
+                <td colspan="4" class="empty">Loading…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <p id="db-error" class="msg err" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="/db.js"></script>
+  </body>
+</html>
